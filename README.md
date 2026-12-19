@@ -1,6 +1,8 @@
 # ResolveIQ AI v1.0.0
 **Evidence-linked customer feedback and decision intelligence.**
 
+[Live Python application](https://resolveiq-live.onrender.com/) · [Instant static fallback](https://prannoychandola.github.io/ResolveIQ/) · [CI verification](https://github.com/prannoychandola/ResolveIQ/actions/runs/50541835734)
+
 ResolveIQ identifies emerging customer complaints, compares recent location and competitor performance, and turns source-linked findings into tracked interventions. This independently implemented portfolio prototype runs on a CPU with no paid API or API key. It is not a production-ready SaaS.
 
 ## Quick start
@@ -121,7 +123,8 @@ The adaptive selector did not outperform the simpler EWMA and pooled baselines o
 ## Portfolio demo / public source
 
 - Repository: https://github.com/prannoychandola/ResolveIQ
-- Static fallback is contained in `docs/`; run `python -m http.server 8080 --directory docs` locally. This uses precomputed Python reports from synthetic reviews, not live model inference. Enable GitHub Pages from main /docs to publish.
+- **Live Python application:** https://resolveiq-live.onrender.com/ — interactive end-to-end sample runs, actual inference, response drafts and intervention tracking. Deployed as a single free Render web service; the first visit can be slow after inactivity. First aspect-model fit took about 56 seconds in the live smoke test. Free quotas and ephemeral storage apply; no paid service is configured.
+- **Instant static fallback:** https://prannoychandola.github.io/ResolveIQ/ — published from main /docs; run `python -m http.server 8080 --directory docs` locally. This uses precomputed Python reports from synthetic reviews, not live model inference.
 - Render Blueprint `render.yaml` configures a free single-instance Python demo. Set `RESOLVEIQ_PUBLIC_DEMO=1` for public hosting: local upload controls are hidden; only seeded sample runs are saved. Users can test fictional aspect/policy prompts without saving their text. Storage is ephemeral on free hosting.
 - Raw UCI/FABSA review corpora are deliberately gitignored. `scripts/prepare_data.py` downloads exact publisher files and verifies fingerprints; data attribution and licence references are in `data/`. The downloadable offline ZIP includes the derived data for local use, not for redistribution to the public repo. Verify distribution rights and residual PII before any raw dataset redistribution.
 
@@ -133,7 +136,7 @@ python nlp.py
 python aspects.py
 ```
 
-At release 1.0: 33 automated tests passed locally, including end-to-end FastAPI workflow, workspace isolation, overlapping action prevention, optimistic concurrency, same-location follow-up constraints, fixed peer weighting, missing peer abstention, count reconciliation, audit, deletion, organization split validation, model selection and batch aspect inference. JavaScript syntax checked. Browser smoke and Docker build are configured in CI; the local sandbox has no Chromium binary or Docker daemon. Live status is reported separately; no claim of local visual or container verification.
+At release 1.0: 33 automated tests passed locally, including end-to-end FastAPI workflow, workspace isolation, overlapping action prevention, optimistic concurrency, same-location follow-up constraints, fixed peer weighting, missing peer abstention, count reconciliation, audit, deletion, organization split validation, model selection and batch aspect inference. JavaScript syntax checked. [GitHub Actions release run](https://github.com/prannoychandola/ResolveIQ/actions/runs/50541835734) passed clean data bootstrap, all 33 tests, Chromium desktop/mobile workflow smoke, and Docker build/start/health checks. GitHub Pages filtering and follow-up were independently verified in a browser. The deployed Render service passed a live scoped API smoke of health, public configuration, baseline and follow-up, intervention state transitions and outcome, policy retrieval/drafting, real aspect inference, temporal evaluation and workspace deletion. Reproduce the deployed API checks with `python scripts/live_smoke.py`. The local sandbox lacked Chromium/Docker; browser and container tests were executed in CI instead.
 
 Tested package versions in `requirements-tested.txt`; portable supported ranges in `requirements.txt`. Use `pip install -r requirements-tested.txt` to reproduce the main package versions.
 
