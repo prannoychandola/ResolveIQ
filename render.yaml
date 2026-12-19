@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: resolveiq-live
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt -r requirements-data.txt && python scripts/prepare_data.py
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: RESOLVEIQ_PUBLIC_DEMO
+        value: "1"
+      - key: RESOLVEIQ_DB
+        value: /tmp/resolveiq.sqlite
+      - key: OPENBLAS_NUM_THREADS
+        value: "1"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: PYTHON_VERSION
+        value: 3.12.10

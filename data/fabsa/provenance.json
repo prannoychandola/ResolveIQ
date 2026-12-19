@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/chattermill/fabsa",
+  "data_url": "https://huggingface.co/datasets/chattermill/fabsa/resolve/main/data/train-00000-of-00001-9c5930393841afe8.parquet",
+  "source_sha256": "3ee1dcbe4f5ad0108192330cc8c764a7ed232c752d6d5edc18d34e3b368cd51f",
+  "derived_sha256": "b76ab366bbe3076634e7a6152756edc40cd79ba1d79de8072519d2be1a9f661d",
+  "license": "MIT (upstream dataset card)",
+  "retrieved": "2026-12-19",
+  "rows": 10000,
+  "transform": "Dropped original review IDs; applied existing email/number redaction; kept original human labels and numeric organization group. No guarantee all identifying details were removed.",
+  "uncompressed_sha256": "8a3e055a48a87237713ba2a512dd53c382d9cf46fc384f9d81b448b363500fe8"
+}

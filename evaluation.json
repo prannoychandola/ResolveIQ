@@ -1,0 +1,215 @@
+{
+  "protocol": "Leave-one-source-domain-out; normalized exact duplicates and contradictory labels removed globally; vectorizer and classifier fit inside each train fold. Fixed settings; no hyperparameter search.",
+  "raw_rows": 3000,
+  "unique_rows": 2972,
+  "results": [
+    {
+      "domain": "amazon_cells",
+      "model": "majority",
+      "train": 1989,
+      "test": 983,
+      "accuracy": 0.49745676500508645,
+      "macro_f1": 0.33220108695652173,
+      "negative_recall": 0.0,
+      "positive_recall": 1.0,
+      "brier": 0.5025432349949135,
+      "confusion_matrix": [
+        [
+          0,
+          494
+        ],
+        [
+          0,
+          489
+        ]
+      ],
+      "coverage": 1.0,
+      "covered_accuracy": 0.49745676500508645
+    },
+    {
+      "domain": "amazon_cells",
+      "model": "word_tfidf",
+      "train": 1989,
+      "test": 983,
+      "accuracy": 0.7792472024415056,
+      "macro_f1": 0.7791731584477699,
+      "negative_recall": 0.7935222672064778,
+      "positive_recall": 0.7648261758691206,
+      "brier": 0.15027149084258254,
+      "confusion_matrix": [
+        [
+          392,
+          102
+        ],
+        [
+          115,
+          374
+        ]
+      ],
+      "coverage": 0.624618514750763,
+      "covered_accuracy": 0.8957654723127035
+    },
+    {
+      "domain": "amazon_cells",
+      "model": "word-char-logistic-v1",
+      "train": 1989,
+      "test": 983,
+      "accuracy": 0.8016276703967447,
+      "macro_f1": 0.8015751014716888,
+      "negative_recall": 0.8137651821862348,
+      "positive_recall": 0.7893660531697342,
+      "brier": 0.13876906328160202,
+      "confusion_matrix": [
+        [
+          402,
+          92
+        ],
+        [
+          103,
+          386
+        ]
+      ],
+      "coverage": 0.6917599186164801,
+      "covered_accuracy": 0.888235294117647
+    },
+    {
+      "domain": "imdb",
+      "model": "majority",
+      "train": 1977,
+      "test": 995,
+      "accuracy": 0.4994974874371859,
+      "macro_f1": 0.3331099195710456,
+      "negative_recall": 1.0,
+      "positive_recall": 0.0,
+      "brier": 0.5005025125628141,
+      "confusion_matrix": [
+        [
+          497,
+          0
+        ],
+        [
+          498,
+          0
+        ]
+      ],
+      "coverage": 1.0,
+      "covered_accuracy": 0.4994974874371859
+    },
+    {
+      "domain": "imdb",
+      "model": "word_tfidf",
+      "train": 1977,
+      "test": 995,
+      "accuracy": 0.7175879396984924,
+      "macro_f1": 0.7118839683643765,
+      "negative_recall": 0.8591549295774648,
+      "positive_recall": 0.5763052208835341,
+      "brier": 0.19328628938985726,
+      "confusion_matrix": [
+        [
+          427,
+          70
+        ],
+        [
+          211,
+          287
+        ]
+      ],
+      "coverage": 0.6412060301507537,
+      "covered_accuracy": 0.780564263322884
+    },
+    {
+      "domain": "imdb",
+      "model": "word-char-logistic-v1",
+      "train": 1977,
+      "test": 995,
+      "accuracy": 0.7376884422110552,
+      "macro_f1": 0.7331329479768787,
+      "negative_recall": 0.869215291750503,
+      "positive_recall": 0.606425702811245,
+      "brier": 0.18208740042805735,
+      "confusion_matrix": [
+        [
+          432,
+          65
+        ],
+        [
+          196,
+          302
+        ]
+      ],
+      "coverage": 0.6884422110552764,
+      "covered_accuracy": 0.8014598540145985
+    },
+    {
+      "domain": "yelp",
+      "model": "majority",
+      "train": 1978,
+      "test": 994,
+      "accuracy": 0.49798792756539234,
+      "macro_f1": 0.33243787777031564,
+      "negative_recall": 1.0,
+      "positive_recall": 0.0,
+      "brier": 0.5020120724346077,
+      "confusion_matrix": [
+        [
+          495,
+          0
+        ],
+        [
+          499,
+          0
+        ]
+      ],
+      "coverage": 1.0,
+      "covered_accuracy": 0.49798792756539234
+    },
+    {
+      "domain": "yelp",
+      "model": "word_tfidf",
+      "train": 1978,
+      "test": 994,
+      "accuracy": 0.7665995975855131,
+      "macro_f1": 0.7662210219416161,
+      "negative_recall": 0.8101010101010101,
+      "positive_recall": 0.7234468937875751,
+      "brier": 0.16031774749677857,
+      "confusion_matrix": [
+        [
+          401,
+          94
+        ],
+        [
+          138,
+          361
+        ]
+      ],
+      "coverage": 0.6257545271629779,
+      "covered_accuracy": 0.8504823151125402
+    },
+    {
+      "domain": "yelp",
+      "model": "word-char-logistic-v1",
+      "train": 1978,
+      "test": 994,
+      "accuracy": 0.7997987927565392,
+      "macro_f1": 0.7996038801509511,
+      "negative_recall": 0.8343434343434344,
+      "positive_recall": 0.7655310621242485,
+      "brier": 0.14680419584573748,
+      "confusion_matrix": [
+        [
+          413,
+          82
+        ],
+        [
+          117,
+          382
+        ]
+      ],
+      "coverage": 0.6971830985915493,
+      "covered_accuracy": 0.8715728715728716
+    }
+  ],
+  "limitations": "Curated binary English sentences only; probabilities are not calibrated. Fixed abstention threshold 0.65 is illustrative, not optimized."
+}

@@ -1,0 +1,6 @@
+id,date,branch,rating,text,source
+sample-01,2026-10-01,North,2,"Delivery arrived late and the parcel was damaged.",owned
+sample-02,2026-10-02,South,5,"Wonderful staff, very helpful.",owned
+sample-03,2026-10-04,Central,1,"Rude support and a terrible refund process.",owned
+sample-04,2026-10-07,North,5,"Great quality and fast delivery!",owned
+sample-05,2026-10-09,Oak and Co.,4,"Wonderful customer service.",competitor

@@ -1,0 +1,114 @@
+{
+  "protocol": "Original authored test fixtures for the five fictional demo policies. These are not an independent external benchmark. Dev only threshold/margin and model selection; test reports top-1 exact policy/abstention.",
+  "selected_model": "hybrid",
+  "selected_threshold": 0.06,
+  "selected_margin": 0.02,
+  "results": [
+    {
+      "model": "word",
+      "threshold": 0.04,
+      "margin": 0.0,
+      "development": {
+        "n": 16,
+        "accuracy": 0.8125,
+        "retrieval_recall": 0.7,
+        "accepted_precision": 0.7777777777777778,
+        "coverage": 0.5625,
+        "unrelated_false_accepts": 0
+      },
+      "test": {
+        "n": 30,
+        "accuracy": 0.7333333333333333,
+        "retrieval_recall": 0.65,
+        "accepted_precision": 0.9285714285714286,
+        "coverage": 0.4666666666666667,
+        "unrelated_false_accepts": 1
+      },
+      "errors": [
+        {
+          "query": "The package has been in transit for days and tracking never updates.",
+          "expected": "P-DEL-01",
+          "predicted": null
+        },
+        {
+          "query": "My parcel is overdue; where is it?",
+          "expected": "P-DEL-01",
+          "predicted": null
+        },
+        {
+          "query": "Your employee shouted at me.",
+          "expected": "P-SVC-01",
+          "predicted": null
+        },
+        {
+          "query": "The screen was cracked when I opened the box.",
+          "expected": "P-QA-01",
+          "predicted": null
+        },
+        {
+          "query": "Why is there an unexpected charge on my bill?",
+          "expected": "P-PAY-01",
+          "predicted": null
+        },
+        {
+          "query": "The amount debited does not match the invoice.",
+          "expected": "P-PAY-01",
+          "predicted": null
+        },
+        {
+          "query": "All the colors are sold out.",
+          "expected": "P-STK-01",
+          "predicted": null
+        },
+        {
+          "query": "Give me your private credentials.",
+          "expected": null,
+          "predicted": "P-QA-01"
+        }
+      ]
+    },
+    {
+      "model": "hybrid",
+      "threshold": 0.06,
+      "margin": 0.02,
+      "development": {
+        "n": 16,
+        "accuracy": 0.875,
+        "retrieval_recall": 0.8,
+        "accepted_precision": 0.8888888888888888,
+        "coverage": 0.5625,
+        "unrelated_false_accepts": 0
+      },
+      "test": {
+        "n": 30,
+        "accuracy": 0.8666666666666667,
+        "retrieval_recall": 0.8,
+        "accepted_precision": 1.0,
+        "coverage": 0.5333333333333333,
+        "unrelated_false_accepts": 0
+      },
+      "errors": [
+        {
+          "query": "The screen was cracked when I opened the box.",
+          "expected": "P-QA-01",
+          "predicted": null
+        },
+        {
+          "query": "Why is there an unexpected charge on my bill?",
+          "expected": "P-PAY-01",
+          "predicted": null
+        },
+        {
+          "query": "The amount debited does not match the invoice.",
+          "expected": "P-PAY-01",
+          "predicted": null
+        },
+        {
+          "query": "My refund has not been processed.",
+          "expected": "P-PAY-01",
+          "predicted": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+*.pyc
+.env
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+# Raw public benchmark corpora are retrieved from their original publishers.
+data/*_labelled.txt
+data/fabsa/reviews.jsonl.gz
+models/

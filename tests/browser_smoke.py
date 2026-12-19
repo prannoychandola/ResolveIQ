@@ -1,0 +1,38 @@
+"""Optional browser smoke test; run against a local, dedicated demo server."""
+from playwright.sync_api import sync_playwright
+import os
+with sync_playwright() as p:
+    b=p.chromium.launch(headless=True,**({'executable_path':os.environ['CHROMIUM_PATH']} if 'CHROMIUM_PATH' in os.environ else {}),args=['--no-sandbox'])
+    page=b.new_page(viewport={'width':1440,'height':1050})
+    errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(os.getenv('RESOLVEIQ_URL','http://127.0.0.1:8765'))
+    page.get_by_text('Analysis saved · 1,620 reviews').wait_for(timeout=30000)
+    page.screenshot(path='/tmp/resolveiq-overview.png',full_page=True)
+    page.get_by_role('button',name='Issue explorer').click()
+    page.locator('#aspectFilter').select_option('delivery')
+    page.get_by_role('textbox',name='Action owner').fill('Operations')
+    page.get_by_label('Intervention location').select_option('North')
+    page.get_by_role('button',name='Create intervention').click()
+    page.get_by_role('button',name='Start intervention').click()
+    page.get_by_role('button',name='Mark implemented').click()
+    page.get_by_text('Implemented ',exact=False).wait_for()
+    page.get_by_role('button',name='Run sample follow-up').click()
+    page.get_by_text('Analysis saved · 540 reviews').wait_for(timeout=30000)
+    page.get_by_role('button',name='Action center').click()
+    page.get_by_label('Follow-up run').select_option(index=1)
+    page.get_by_role('button',name='Compare outcome').click()
+    page.get_by_text('pp observed change').wait_for()
+    page.get_by_text('Peer-adjusted change:',exact=False).wait_for()
+    page.get_by_role('button',name='Aspect lab').click()
+    page.get_by_role('button',name='Use example').click()
+    page.get_by_role('button',name='Analyze aspects').click()
+    page.get_by_text('Model: word_char',exact=False).wait_for(timeout=60000)
+    page.get_by_role('button',name='Model evaluation').click()
+    page.get_by_text('2,972').wait_for()
+    page.set_viewport_size({'width':390,'height':844})
+    page.get_by_role('button',name='Overview').click()
+    page.screenshot(path='/tmp/resolveiq-mobile.png',full_page=True)
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'mobile layout overflow'
+    assert not errors,errors
+    b.close()
+print('Browser smoke test passed: initial demo, evidence, action transitions, follow-up, outcome, model evaluation, mobile viewport.')

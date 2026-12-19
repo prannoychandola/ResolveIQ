@@ -1,0 +1,943 @@
+{
+  "dataset": "Chattermill FABSA (official 10,000-review release)",
+  "raw_rows": 10000,
+  "unique_rows": 9253,
+  "labels": [
+    "account-management.account-access.-1",
+    "account-management.account-access.0",
+    "account-management.account-access.1",
+    "company-brand.competitor.-1",
+    "company-brand.competitor.0",
+    "company-brand.competitor.1",
+    "company-brand.general-satisfaction.-1",
+    "company-brand.general-satisfaction.0",
+    "company-brand.general-satisfaction.1",
+    "company-brand.reviews.-1",
+    "company-brand.reviews.0",
+    "company-brand.reviews.1",
+    "logistics-rides.speed.-1",
+    "logistics-rides.speed.0",
+    "logistics-rides.speed.1",
+    "online-experience.app-website.-1",
+    "online-experience.app-website.0",
+    "online-experience.app-website.1",
+    "purchase-booking-experience.ease-of-use.-1",
+    "purchase-booking-experience.ease-of-use.0",
+    "purchase-booking-experience.ease-of-use.1",
+    "staff-support.attitude-of-staff.-1",
+    "staff-support.attitude-of-staff.0",
+    "staff-support.attitude-of-staff.1",
+    "staff-support.email.-1",
+    "staff-support.email.0",
+    "staff-support.email.1",
+    "staff-support.phone.-1",
+    "staff-support.phone.0",
+    "staff-support.phone.1",
+    "value.discounts-promotions.-1",
+    "value.discounts-promotions.0",
+    "value.discounts-promotions.1",
+    "value.price-value-for-money.-1",
+    "value.price-value-for-money.0",
+    "value.price-value-for-money.1"
+  ],
+  "splits": {
+    "train": {
+      "rows": 5789,
+      "organizations": 44,
+      "organization_ids": [
+        5,
+        6,
+        7,
+        10,
+        12,
+        15,
+        28,
+        34,
+        36,
+        40,
+        41,
+        49,
+        51,
+        52,
+        58,
+        61,
+        62,
+        64,
+        65,
+        70,
+        77,
+        87,
+        90,
+        92,
+        95,
+        96,
+        97,
+        101,
+        102,
+        109,
+        110,
+        115,
+        117,
+        123,
+        126,
+        143,
+        149,
+        150,
+        161,
+        163,
+        165,
+        170,
+        171,
+        174
+      ]
+    },
+    "validation": {
+      "rows": 309,
+      "organizations": 11,
+      "organization_ids": [
+        39,
+        60,
+        66,
+        81,
+        89,
+        122,
+        141,
+        147,
+        176,
+        179,
+        183
+      ]
+    },
+    "test": {
+      "rows": 3155,
+      "organizations": 14,
+      "organization_ids": [
+        4,
+        8,
+        9,
+        16,
+        26,
+        31,
+        44,
+        53,
+        74,
+        79,
+        108,
+        111,
+        129,
+        152
+      ]
+    }
+  },
+  "dataset_sha256": "8a3e055a48a87237713ba2a512dd53c382d9cf46fc384f9d81b448b363500fe8",
+  "selected_model": "word_char",
+  "selected_threshold": 0.2,
+  "results": [
+    {
+      "model": "label_prevalence",
+      "threshold": 0.2,
+      "validation_micro_f1": 0.2843915343915344,
+      "test": {
+        "micro_f1": 0.28989957141943323,
+        "macro_f1": 0.031665613643971025,
+        "category_micro_f1": 0.39727017262143716,
+        "micro_average_precision": 0.23083015838950435,
+        "exact_match": 0.0003169572107765452,
+        "coverage": 1.0,
+        "label_metrics": [
+          {
+            "label": "account-management.account-access.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 153
+          },
+          {
+            "label": "account-management.account-access.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "account-management.account-access.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 17
+          },
+          {
+            "label": "company-brand.competitor.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 59
+          },
+          {
+            "label": "company-brand.competitor.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "company-brand.competitor.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 287
+          },
+          {
+            "label": "company-brand.general-satisfaction.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 208
+          },
+          {
+            "label": "company-brand.general-satisfaction.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          {
+            "label": "company-brand.general-satisfaction.1",
+            "precision": 0.3312202852614897,
+            "recall": 1.0,
+            "f1": 0.4976190476190476,
+            "support": 1045
+          },
+          {
+            "label": "company-brand.reviews.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          {
+            "label": "company-brand.reviews.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "company-brand.reviews.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          {
+            "label": "logistics-rides.speed.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 64
+          },
+          {
+            "label": "logistics-rides.speed.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "logistics-rides.speed.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 287
+          },
+          {
+            "label": "online-experience.app-website.-1",
+            "precision": 0.14231378763866878,
+            "recall": 1.0,
+            "f1": 0.24916759156492785,
+            "support": 449
+          },
+          {
+            "label": "online-experience.app-website.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 11
+          },
+          {
+            "label": "online-experience.app-website.1",
+            "precision": 0.24469096671949286,
+            "recall": 1.0,
+            "f1": 0.3931754519989814,
+            "support": 772
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 235
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1043
+          },
+          {
+            "label": "staff-support.attitude-of-staff.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 192
+          },
+          {
+            "label": "staff-support.attitude-of-staff.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          {
+            "label": "staff-support.attitude-of-staff.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 450
+          },
+          {
+            "label": "staff-support.email.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 38
+          },
+          {
+            "label": "staff-support.email.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "staff-support.email.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          {
+            "label": "staff-support.phone.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 42
+          },
+          {
+            "label": "staff-support.phone.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          {
+            "label": "staff-support.phone.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 86
+          },
+          {
+            "label": "value.discounts-promotions.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 48
+          },
+          {
+            "label": "value.discounts-promotions.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "value.discounts-promotions.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 65
+          },
+          {
+            "label": "value.price-value-for-money.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 79
+          },
+          {
+            "label": "value.price-value-for-money.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "value.price-value-for-money.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 487
+          }
+        ]
+      }
+    },
+    {
+      "model": "word",
+      "threshold": 0.25,
+      "validation_micro_f1": 0.6053772766695577,
+      "active_labels": 26,
+      "test": {
+        "micro_f1": 0.6304953168508987,
+        "macro_f1": 0.24517245967582854,
+        "category_micro_f1": 0.6668394677725937,
+        "micro_average_precision": 0.6757581728572912,
+        "exact_match": 0.26846275752773374,
+        "coverage": 0.9505546751188589,
+        "label_metrics": [
+          {
+            "label": "account-management.account-access.-1",
+            "precision": 0.8115942028985508,
+            "recall": 0.3660130718954248,
+            "f1": 0.5045045045045045,
+            "support": 153
+          },
+          {
+            "label": "account-management.account-access.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "account-management.account-access.1",
+            "precision": 1.0,
+            "recall": 0.11764705882352941,
+            "f1": 0.21052631578947367,
+            "support": 17
+          },
+          {
+            "label": "company-brand.competitor.-1",
+            "precision": 1.0,
+            "recall": 0.03389830508474576,
+            "f1": 0.06557377049180328,
+            "support": 59
+          },
+          {
+            "label": "company-brand.competitor.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "company-brand.competitor.1",
+            "precision": 0.8461538461538461,
+            "recall": 0.5365853658536586,
+            "f1": 0.6567164179104478,
+            "support": 287
+          },
+          {
+            "label": "company-brand.general-satisfaction.-1",
+            "precision": 0.4824120603015075,
+            "recall": 0.46153846153846156,
+            "f1": 0.47174447174447176,
+            "support": 208
+          },
+          {
+            "label": "company-brand.general-satisfaction.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          {
+            "label": "company-brand.general-satisfaction.1",
+            "precision": 0.5738880918220947,
+            "recall": 0.7655502392344498,
+            "f1": 0.6560065600656007,
+            "support": 1045
+          },
+          {
+            "label": "company-brand.reviews.-1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 10
+          },
+          {
+            "label": "company-brand.reviews.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "company-brand.reviews.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 9
+          },
+          {
+            "label": "logistics-rides.speed.-1",
+            "precision": 0.7083333333333334,
+            "recall": 0.265625,
+            "f1": 0.38636363636363635,
+            "support": 64
+          },
+          {
+            "label": "logistics-rides.speed.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "logistics-rides.speed.1",
+            "precision": 0.855,
+            "recall": 0.5958188153310104,
+            "f1": 0.702258726899384,
+            "support": 287
+          },
+          {
+            "label": "online-experience.app-website.-1",
+            "precision": 0.5303244005641748,
+            "recall": 0.8374164810690423,
+            "f1": 0.6493955094991365,
+            "support": 449
+          },
+          {
+            "label": "online-experience.app-website.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 11
+          },
+          {
+            "label": "online-experience.app-website.1",
+            "precision": 0.6325940212150434,
+            "recall": 0.8497409326424871,
+            "f1": 0.7252625760088447,
+            "support": 772
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.-1",
+            "precision": 0.466403162055336,
+            "recall": 0.502127659574468,
+            "f1": 0.48360655737704916,
+            "support": 235
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.1",
+            "precision": 0.8168701442841287,
+            "recall": 0.7056567593480345,
+            "f1": 0.757201646090535,
+            "support": 1043
+          },
+          {
+            "label": "staff-support.attitude-of-staff.-1",
+            "precision": 0.6473988439306358,
+            "recall": 0.5833333333333334,
+            "f1": 0.6136986301369863,
+            "support": 192
+          },
+          {
+            "label": "staff-support.attitude-of-staff.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          {
+            "label": "staff-support.attitude-of-staff.1",
+            "precision": 0.8991596638655462,
+            "recall": 0.47555555555555556,
+            "f1": 0.622093023255814,
+            "support": 450
+          },
+          {
+            "label": "staff-support.email.-1",
+            "precision": 0.3333333333333333,
+            "recall": 0.02631578947368421,
+            "f1": 0.04878048780487805,
+            "support": 38
+          },
+          {
+            "label": "staff-support.email.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "staff-support.email.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          {
+            "label": "staff-support.phone.-1",
+            "precision": 0.6,
+            "recall": 0.07142857142857142,
+            "f1": 0.1276595744680851,
+            "support": 42
+          },
+          {
+            "label": "staff-support.phone.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          {
+            "label": "staff-support.phone.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 86
+          },
+          {
+            "label": "value.discounts-promotions.-1",
+            "precision": 0.6666666666666666,
+            "recall": 0.041666666666666664,
+            "f1": 0.0784313725490196,
+            "support": 48
+          },
+          {
+            "label": "value.discounts-promotions.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "value.discounts-promotions.1",
+            "precision": 0.5625,
+            "recall": 0.13846153846153847,
+            "f1": 0.2222222222222222,
+            "support": 65
+          },
+          {
+            "label": "value.price-value-for-money.-1",
+            "precision": 0.5666666666666667,
+            "recall": 0.21518987341772153,
+            "f1": 0.3119266055045872,
+            "support": 79
+          },
+          {
+            "label": "value.price-value-for-money.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "value.price-value-for-money.1",
+            "precision": 0.8016528925619835,
+            "recall": 0.39835728952772076,
+            "f1": 0.532235939643347,
+            "support": 487
+          }
+        ]
+      }
+    },
+    {
+      "model": "word_char",
+      "threshold": 0.2,
+      "validation_micro_f1": 0.6223277909738717,
+      "active_labels": 26,
+      "test": {
+        "micro_f1": 0.6553131376549992,
+        "macro_f1": 0.3096812528067828,
+        "category_micro_f1": 0.6998623593231317,
+        "micro_average_precision": 0.7015372442392618,
+        "exact_match": 0.26497622820919176,
+        "coverage": 0.9730586370839936,
+        "label_metrics": [
+          {
+            "label": "account-management.account-access.-1",
+            "precision": 0.7522935779816514,
+            "recall": 0.5359477124183006,
+            "f1": 0.6259541984732825,
+            "support": 153
+          },
+          {
+            "label": "account-management.account-access.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "account-management.account-access.1",
+            "precision": 1.0,
+            "recall": 0.17647058823529413,
+            "f1": 0.3,
+            "support": 17
+          },
+          {
+            "label": "company-brand.competitor.-1",
+            "precision": 0.55,
+            "recall": 0.1864406779661017,
+            "f1": 0.27848101265822783,
+            "support": 59
+          },
+          {
+            "label": "company-brand.competitor.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "company-brand.competitor.1",
+            "precision": 0.8127853881278538,
+            "recall": 0.6202090592334495,
+            "f1": 0.7035573122529645,
+            "support": 287
+          },
+          {
+            "label": "company-brand.general-satisfaction.-1",
+            "precision": 0.4653846153846154,
+            "recall": 0.5817307692307693,
+            "f1": 0.5170940170940171,
+            "support": 208
+          },
+          {
+            "label": "company-brand.general-satisfaction.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 5
+          },
+          {
+            "label": "company-brand.general-satisfaction.1",
+            "precision": 0.5530652603823335,
+            "recall": 0.8028708133971292,
+            "f1": 0.6549570647931303,
+            "support": 1045
+          },
+          {
+            "label": "company-brand.reviews.-1",
+            "precision": 0.3333333333333333,
+            "recall": 0.2,
+            "f1": 0.25,
+            "support": 10
+          },
+          {
+            "label": "company-brand.reviews.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "company-brand.reviews.1",
+            "precision": 0.6666666666666666,
+            "recall": 0.2222222222222222,
+            "f1": 0.3333333333333333,
+            "support": 9
+          },
+          {
+            "label": "logistics-rides.speed.-1",
+            "precision": 0.6470588235294118,
+            "recall": 0.34375,
+            "f1": 0.4489795918367347,
+            "support": 64
+          },
+          {
+            "label": "logistics-rides.speed.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "logistics-rides.speed.1",
+            "precision": 0.8245614035087719,
+            "recall": 0.6550522648083623,
+            "f1": 0.7300970873786408,
+            "support": 287
+          },
+          {
+            "label": "online-experience.app-website.-1",
+            "precision": 0.519893899204244,
+            "recall": 0.8730512249443207,
+            "f1": 0.6517040731504572,
+            "support": 449
+          },
+          {
+            "label": "online-experience.app-website.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 11
+          },
+          {
+            "label": "online-experience.app-website.1",
+            "precision": 0.6053571428571428,
+            "recall": 0.8782383419689119,
+            "f1": 0.7167019027484144,
+            "support": 772
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.-1",
+            "precision": 0.41346153846153844,
+            "recall": 0.548936170212766,
+            "f1": 0.4716636197440585,
+            "support": 235
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 3
+          },
+          {
+            "label": "purchase-booking-experience.ease-of-use.1",
+            "precision": 0.7962413452027696,
+            "recall": 0.7718120805369127,
+            "f1": 0.7838364167478091,
+            "support": 1043
+          },
+          {
+            "label": "staff-support.attitude-of-staff.-1",
+            "precision": 0.5909090909090909,
+            "recall": 0.6770833333333334,
+            "f1": 0.6310679611650486,
+            "support": 192
+          },
+          {
+            "label": "staff-support.attitude-of-staff.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          {
+            "label": "staff-support.attitude-of-staff.1",
+            "precision": 0.8945686900958466,
+            "recall": 0.6222222222222222,
+            "f1": 0.7339449541284404,
+            "support": 450
+          },
+          {
+            "label": "staff-support.email.-1",
+            "precision": 0.6428571428571429,
+            "recall": 0.23684210526315788,
+            "f1": 0.34615384615384615,
+            "support": 38
+          },
+          {
+            "label": "staff-support.email.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 0
+          },
+          {
+            "label": "staff-support.email.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 12
+          },
+          {
+            "label": "staff-support.phone.-1",
+            "precision": 0.625,
+            "recall": 0.23809523809523808,
+            "f1": 0.3448275862068966,
+            "support": 42
+          },
+          {
+            "label": "staff-support.phone.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 4
+          },
+          {
+            "label": "staff-support.phone.1",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 86
+          },
+          {
+            "label": "value.discounts-promotions.-1",
+            "precision": 0.5333333333333333,
+            "recall": 0.16666666666666666,
+            "f1": 0.25396825396825395,
+            "support": 48
+          },
+          {
+            "label": "value.discounts-promotions.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "value.discounts-promotions.1",
+            "precision": 0.5625,
+            "recall": 0.27692307692307694,
+            "f1": 0.3711340206185567,
+            "support": 65
+          },
+          {
+            "label": "value.price-value-for-money.-1",
+            "precision": 0.47368421052631576,
+            "recall": 0.34177215189873417,
+            "f1": 0.39705882352941174,
+            "support": 79
+          },
+          {
+            "label": "value.price-value-for-money.0",
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 1
+          },
+          {
+            "label": "value.price-value-for-money.1",
+            "precision": 0.77491961414791,
+            "recall": 0.4948665297741273,
+            "f1": 0.6040100250626567,
+            "support": 487
+          }
+        ]
+      }
+    }
+  ],
+  "protocol": "Organization-disjoint group splits (seeds 42/17). Conflicting or cross-organization exact-normalized duplicates excluded globally. Vectorizers and models fit on train only; model and global threshold selected by validation micro F1. Test metrics include all 36 labels including unsupported rare labels. No ratings or organization IDs in features.",
+  "limitations": "English app/store/Trustpilot reviews, 7 industries. Different taxonomy to operational complaint rules. Scores are uncalibrated, rare-label support is weak; absence of prediction is not evidence of no complaint. No temporal or causal evaluation.",
+  "dataset_hash_type": "canonical uncompressed JSONL"
+}

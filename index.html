@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ResolveIQ | Decision Intelligence</title>
+<link rel="stylesheet" href="/static/style.css">
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand"><div class="mark">R</div><div>ResolveIQ<span>Decision intelligence</span></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav aria-label="Main navigation">
+    <button class="nav active" data-page="overview"><span>◫</span> Overview</button>
+    <button class="nav" data-page="evidence"><span>⌕</span> Issue explorer</button>
+    <button class="nav" data-page="aspectLab"><span>≋</span> Aspect lab</button>
+    <button class="nav" data-page="actions"><span>✓</span> Action center</button>
+    <button class="nav" data-page="policy"><span>◇</span> Policy studio</button>
+    <button class="nav" data-page="evaluation"><span>▥</span> Model evaluation</button>
+  </nav>
+  <div class="sidebottom"><div class="dot"></div><div>Local ML engine<br><small>No external API calls</small></div></div>
+</aside>
+<main>
+  <header><div><div class="crumb">Workspace / <span id="crumb">Overview</span></div><h1 id="heading">Feedback intelligence</h1><p id="subtitle">Identify emerging issues and turn evidence into action.</p></div>
+  <div class="headtools"><button class="secondary" id="export" disabled>↓ Export report</button><button id="demo" class="primary">Run sample analysis</button></div></header>
+  <section class="intake" aria-label="Data controls">
+    <label class="runlabel">ANALYSIS RUN<select id="runs"><option value="">No saved runs</option></select></label>
+    <div class="upload"><label for="file" class="secondary filebtn">＋ Choose CSV / JSON</label><input type="file" id="file" accept=".csv,.json"><span id="filename">No file selected</span><button id="upload" class="secondary" disabled>Analyze</button></div>
+    <button id="followup" class="secondary">Run sample follow-up</button>
+    <div id="status" role="status" aria-live="polite">Loading workspace…</div>
+  </section>
+  <div id="demoNotice" class="banner hidden">Public portfolio demo · synthetic reviews only · do not enter personal or confidential data · saved workspaces become eligible for cleanup 24 hours after the last run. Run locally for your own datasets.</div><div id="banner" class="banner hidden"></div>
+  <section id="overview" class="page">
+    <div id="metrics" class="metrics"></div>
+    <div class="grid lead">
+      <article class="panel"><div class="panelhead"><div><h2>Complaint trend</h2><p>Weekly share of owned reviews flagged</p></div><span class="pill">8 weeks</span></div><div class="plot"><canvas id="trend" aria-label="Weekly complaint rate chart" role="img"></canvas></div><div id="trendText" class="chartsummary"></div></article>
+      <article class="panel"><div class="panelhead"><div><h2>Next-week outlook</h2><p>Adaptive historical forecast</p></div><span class="pill">Rolling-origin</span></div><div id="forecast" class="forecast"></div></article>
+    </div>
+    <article class="panel"><div class="panelhead"><div><h2>Priority issues</h2><p>Evidence-backed findings ranked by transparent priority score</p></div><button class="link" data-go="evidence">Explore all →</button></div><div id="issueTable" class="tablewrap"></div></article>
+    <div class="grid"><article class="panel"><h2>Location performance</h2><p class="muted">Recent 30-day complaint rates</p><div id="branches"></div></article><article class="panel"><h2>Competitor comparison</h2><p class="muted">Matched 30-day window, descriptive only</p><div id="competitors"></div></article></div>
+    <article class="panel"><h2>Discovered complaint themes</h2><p class="muted" id="cluster-note"></p><div id="clusters" class="themegrid"></div></article>
+  </section>
+  <section id="evidence" class="page hidden"><article class="panel"><div class="panelhead"><div><h2>Evidence explorer</h2><p>Inspect the source review, supporting clause and priority calculation.</p></div><label>Aspect <select id="aspectFilter"></select></label></div><div id="findings"></div></article></section>
+  <section id="aspectLab" class="page hidden"><div class="grid"><article class="panel"><h2>Multi-label review analysis</h2><p class="muted">Predict distinct aspect and sentiment pairs using a trained FABSA model. Separate reviews with line breaks (maximum 100).</p><label>Customer feedback<textarea id="aspectText" rows="8" maxlength="20000" placeholder="The app is easy to use but customer support was terrible."></textarea></label><div class="row"><button class="secondary" id="aspectSample">Use example</button><button class="primary" id="aspectPredict">Analyze aspects</button></div><p class="caption">Inputs are processed locally and are not saved. First inference trains the CPU model and may take longer.</p></article><article class="panel"><h2>Predicted labels</h2><div id="aspectResult" class="muted" aria-live="polite">Submit feedback to view labels and scores.</div></article></div><article class="panel"><h2>Model limitations</h2><p>FABSA categories are separate from operational complaint categories. Scores are uncalibrated. A result can abstain; a missing label does not mean a complaint is absent. Review labels before taking action.</p></article></section>
+  <section id="actions" class="page hidden"><article class="panel"><div class="panelhead"><div><h2>Intervention tracker</h2><p>Assign a finding, record implementation, compare later evidence.</p></div><button class="secondary" id="refreshActions">Refresh</button></div><div id="actionsList"></div></article></section>
+  <section id="policy" class="page hidden"><div class="grid"><article class="panel"><h2>Policy-grounded response</h2><p class="muted">Draft an acknowledgement with a retrieved source. Human approval is required.</p><label>Customer feedback<textarea id="policyText" rows="5" placeholder="Paste feedback or select evidence from Issue explorer"></textarea></label><label>Policy collection (JSON)<textarea id="policyJson" rows="12"></textarea></label><div class="row"><button class="secondary" id="loadPolicies">Load example policies</button><button class="primary" id="draft">Retrieve & draft</button></div></article><article class="panel"><h2>Response review</h2><div id="draftResult" class="muted">Your draft and cited policy appear here.</div></article></div></section>
+  <section id="evaluation" class="page hidden"><article class="panel"><h2>Real-data sentiment benchmark</h2><p class="muted">Leave-one-domain-out evaluation · UCI Sentiment Labelled Sentences</p><div id="evalMetrics" class="metrics"></div><div id="evalTable" class="tablewrap"></div><div id="evalNotes"></div></article><article class="panel"><h2>FABSA multi-label benchmark</h2><p class="muted">Held-out organizations · joint category/polarity and category-only metrics</p><div id="absaMetrics" class="metrics"></div><div id="absaTable" class="tablewrap"></div><details><summary>Per-label metrics and test support</summary><div id="absaLabels" class="tablewrap"></div></details><div id="absaNotes"></div></article><article class="panel"><h2>Temporal forecast benchmark</h2><p class="muted">Real dated hotel reviews · predicted-negative rate proxy · chronological holdout</p><div id="temporalMetrics" class="metrics"></div><div id="temporalTable" class="tablewrap"></div><div id="temporalNotes"></div></article><article class="panel"><h2>Policy retrieval evaluation</h2><p class="muted">Authored fictional-policy relevance and abstention cases</p><div id="policyMetrics" class="metrics"></div><div id="policyEvalTable" class="tablewrap"></div><div id="policyEvalNotes"></div></article><article class="panel"><h2>Signal definitions & limitations</h2><ul><li>Binary NLP model uses word and character TF-IDF with logistic regression.</li><li>Clause-level evidence + rating fallback; operational aspects retain a lexical taxonomy; trained FABSA categories are shown in Aspect lab.</li><li>Temporal alert: one-sided Fisher exact test, Bonferroni correction, minimum 20 reviews per window.</li><li>Complaint rate uses unique review IDs; multi-label aspect counts may overlap.</li><li>Observed before/after change is not causal. Forecast candidates use rolling-origin backtests; empirical intervals are not guaranteed.</li></ul><a href="/docs" target="_blank" rel="noopener">API documentation ↗</a></article></section>
+  <footer><span>ResolveIQ 1.0 · CPU-only intelligence · <a href="/docs" target="_blank" rel="noopener">API docs</a></span><button id="clear" class="link danger">Delete saved workspace data</button></footer>
+</main>
+</body>
+</html>
